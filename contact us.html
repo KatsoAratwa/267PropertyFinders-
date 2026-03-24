@@ -1,0 +1,183 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — 267PropertyFinders</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<div id="navPlaceholder"></div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container" style="position:relative;z-index:2;">
+    <span class="section-eyebrow">✉️ Get In Touch</span>
+    <h1 class="section-title" style="color:white;">Contact 267PropertyFinders</h1>
+    <p>We're here to help — whether you're a landlord, tenant, or just curious about our platform</p>
+  </div>
+</div>
+
+<!-- CONTACT SECTION -->
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- LEFT: Info -->
+      <div>
+        <span class="section-eyebrow">📍 Find Us</span>
+        <h2 class="section-title">We're Based in Gaborone</h2>
+        <p class="section-sub" style="margin-bottom:32px;">Reach our team through any of the channels below. We typically respond within 2–4 hours during business hours.</p>
+
+        <div class="contact-info-item">
+          <div class="ci-ico ci-ico-sky">📞</div>
+          <div><div class="ci-label">Phone / WhatsApp</div><div class="ci-value">+267 74 000 000</div><div style="font-size:0.8rem;color:var(--slate);margin-top:2px;">Mon–Fri 8am–6pm · Sat 9am–2pm</div></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-ico ci-ico-green">✉️</div>
+          <div><div class="ci-label">Email</div><div class="ci-value">info@267PropertyFinders.co.bw</div><div style="font-size:0.8rem;color:var(--slate);margin-top:2px;">We respond within 4 business hours</div></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-ico ci-ico-sky">📍</div>
+          <div><div class="ci-label">Office Address</div><div class="ci-value">Plot 54368, CBD<br>Gaborone, Botswana</div></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-ico ci-ico-green">🕐</div>
+          <div><div class="ci-label">Office Hours</div><div class="ci-value">Monday – Friday: 8:00am – 6:00pm<br>Saturday: 9:00am – 2:00pm<br>Sunday: Closed</div></div>
+        </div>
+
+        <div style="margin-top:28px;">
+          <div style="font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--slate);margin-bottom:12px;">Follow Us</div>
+          <div style="display:flex;gap:10px;">
+            <div class="social-ico" style="background:var(--sky-pale);color:var(--sky-deep);" title="Facebook">📘</div>
+            <div class="social-ico" style="background:var(--green-pale);color:var(--green-deep);" title="WhatsApp">💬</div>
+            <div class="social-ico" style="background:var(--sky-pale);color:var(--sky-deep);" title="Instagram">📸</div>
+            <div class="social-ico" style="background:var(--green-pale);color:var(--green-deep);" title="TikTok">🎵</div>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="contact-map">
+          <div id="contactmap"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Form -->
+      <div class="contact-form-card">
+        <h3 style="font-family:var(--font-display);font-size:1.7rem;font-weight:900;letter-spacing:-0.03em;margin-bottom:6px;">Send Us a Message</h3>
+        <p style="color:var(--slate);font-size:0.9rem;margin-bottom:28px;">Tell us how we can help and we'll get back to you promptly</p>
+
+        <form onsubmit="submitContact(event)">
+          <div class="form-row">
+            <div class="form-group"><label>Your Name <span class="required-star">*</span></label><input type="text" required placeholder="Bontle Dithebe"></div>
+            <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+267 71 000 000"></div>
+          </div>
+          <div class="form-group"><label>Email Address <span class="required-star">*</span></label><input type="email" required placeholder="your@email.com"></div>
+          <div class="form-group">
+            <label>I am a...</label>
+            <select>
+              <option>Tenant looking for housing</option>
+              <option>Landlord wanting to list a property</option>
+              <option>Student looking for affordable housing</option>
+              <option>General enquiry</option>
+              <option>Media / Press</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Subject <span class="required-star">*</span></label>
+            <select required>
+              <option value="">Select a topic...</option>
+              <option>Property enquiry</option>
+              <option>Verification help</option>
+              <option>Payment issue</option>
+              <option>Report a problem</option>
+              <option>List my property</option>
+              <option>General question</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message <span class="required-star">*</span></label>
+            <textarea required placeholder="Tell us more about your enquiry..." rows="5"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg">Send Message →</button>
+        </form>
+
+        <!-- Quick contact alternatives -->
+        <div style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border);">
+          <p style="font-size:0.85rem;font-weight:700;margin-bottom:14px;color:var(--slate);">Prefer to chat directly?</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="https://wa.me/26774000000" class="btn btn-sm" style="background:var(--green);color:white;">💬 WhatsApp Us</a>
+            <a href="tel:+26774000000" class="btn btn-sm btn-outline">📞 Call Us</a>
+            <a href="mailto:info@safehavenrentals.co.bw" class="btn btn-sm btn-outline">✉️ Email Us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:48px;">
+      <span class="section-eyebrow">❓ FAQ</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+    </div>
+    <div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px;" id="faqList">
+    </div>
+  </div>
+</section>
+
+<div id="footerPlaceholder"></div>
+<div id="modalsPlaceholder"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+<script src="partials.js"></script>
+<script>
+  function submitContact(e) {
+    e.preventDefault();
+    toast('Message sent! We will respond within 4 business hours. 📧', 'success');
+    e.target.reset();
+  }
+
+  const faqs = [
+    { q:'How do I register on 267PropertyFinders?', a:'Click "Register" in the navigation and choose whether you are a tenant or landlord. Fill in your personal details and upload the front and back of your Omang or Passport. Your account will be verified within 24 hours.' },
+    { q:'What documents do I need to verify my account?', a:'You need the front and back photo of your Omang (National ID) or Passport. Optionally, you can upload a payslip, employment letter, or student card to speed up verification to within 2 hours.' },
+    { q:'How much does it cost to list a property?', a:'Landlords pay a flat fee of P 150 per listing. This covers the cost of listing, verification review, and promotion on our platform.' },
+    { q:'What is the finder\'s fee for tenants?', a:'Tenants pay a one-time finder\'s fee of P 200 upon successful placement — meaning you only pay once you have actually moved into a property through our platform.' },
+    { q:'How does the middleman model work?', a:'When you enquire about a property, our team contacts the landlord on your behalf, verifies the details, and arranges viewings. We protect your personal information and facilitate the entire process.' },
+    { q:'Are there affordable options for students?', a:'Yes! We specifically source student-friendly properties from as low as P 750/month, often with bills included. Use the "Student Housing" filter to see these listings.' },
+    { q:'How long does verification take?', a:'Standard verification takes up to 24 hours. If you upload proof of employment or a student card, it is typically done within 2 hours during business days.' },
+    { q:'Can I view properties before paying any fee?', a:'Yes — browsing all listings and sending enquiries is completely free. The finder\'s fee is only charged after we successfully place you in a property.' },
+  ];
+
+  window.addEventListener('partialsReady', () => {
+    // Contact map
+    const map = L.map('contactmap').setView([-24.6536, 25.9088], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+    const ico = L.divIcon({ html:'<div style="background:var(--sky-deep,#0277BD);color:white;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 2px 8px rgba(0,0,0,0.3);border:2px solid white;">🏠</div>', iconSize:[36,36], iconAnchor:[18,18], className:'' });
+    L.marker([-24.6536, 25.9088], {icon:ico}).addTo(map).bindPopup('<b>SafeHaven Rentals</b><br>CBD, Gaborone').openPopup();
+
+    // FAQ accordion
+    const fl = document.getElementById('faqList');
+    fl.innerHTML = faqs.map((f,i) => `
+      <div style="background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;">
+        <button onclick="toggleFaq(${i})" style="width:100%;background:none;border:none;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:var(--font-body);font-size:0.95rem;font-weight:700;text-align:left;gap:12px;">
+          <span>${f.q}</span>
+          <span id="faq-ico-${i}" style="font-size:1.2rem;flex-shrink:0;transition:transform 0.2s;">+</span>
+        </button>
+        <div id="faq-body-${i}" style="display:none;padding:0 22px 18px;font-size:0.9rem;color:var(--slate);line-height:1.75;">${f.a}</div>
+      </div>
+    `).join('');
+  });
+
+  function toggleFaq(i) {
+    const body = document.getElementById('faq-body-'+i);
+    const ico  = document.getElementById('faq-ico-'+i);
+    const open = body.style.display !== 'none';
+    body.style.display = open ? 'none' : 'block';
+    ico.textContent    = open ? '+' : '−';
+  }
+</script>
+</body>
+</html>

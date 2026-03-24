@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>267PropertyFinders — Find Your Home in Gaborone</title>
+  <meta name="description" content="Gaborone's trusted rental platform. Browse verified properties for students and professionals. Affordable rooms, studios, and houses across all Gaborone neighbourhoods.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+</head>
+<body>
+
+<!-- NAV INJECTED BY JS -->
+<div id="navPlaceholder"></div>
+
+<!-- ══════ HERO ══════ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="container">
+    <div class="hero-left">
+      <div class="hero-badge">🇧🇼 Gaborone's Trusted Rental Platform</div>
+      <h1 class="hero-title">
+        Find Your<br>
+        <em>267PropertyFinders</em><br>
+        in <span class="green-word">Gaborone</span>
+      </h1>
+      <p class="hero-desc">
+        Verified properties across every neighbourhood. Affordable options for students, professionals, and families. Browse, enquire, and move in — safely.
+      </p>
+      <div class="hero-cta">
+        <button class="btn btn-ghost btn-lg" onclick="document.getElementById('searchWrap').scrollIntoView({behavior:'smooth'})">🔍 Search Properties</button>
+        <button class="btn btn-green btn-lg" onclick="openModal('registerModal')">List Your Property →</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">200+</div><div class="lbl">Listings</div></div>
+        <div class="hero-stat"><div class="num">98%</div><div class="lbl">Verified</div></div>
+        <div class="hero-stat"><div class="num">P 750</div><div class="lbl">From / month</div></div>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="hero-card">
+        <div class="hc-top">
+          <span class="hc-badge hc-green">Available</span>
+          <span class="hc-type">Single Room</span>
+        </div>
+        <div class="hc-title">Furnished Room — Phase 2</div>
+        <div class="hc-loc">📍 Phase 2, Gaborone</div>
+        <div class="hc-price">P 900 <span>/month</span></div>
+      </div>
+      <div class="hero-card">
+        <div class="hc-top">
+          <span class="hc-badge hc-blue">🎓 Student Pick</span>
+          <span class="hc-type">Studio</span>
+        </div>
+        <div class="hc-title">Cosy Studio — Gaborone West</div>
+        <div class="hc-loc">📍 Gaborone West</div>
+        <div class="hc-price">P 1,200 <span>/month</span></div>
+      </div>
+      <div class="hero-card">
+        <div class="hc-top">
+          <span class="hc-badge hc-green">New Listing</span>
+          <span class="hc-type">2-Bedroom</span>
+        </div>
+        <div class="hc-title">Modern Flat — Broadhurst</div>
+        <div class="hc-loc">📍 Broadhurst</div>
+        <div class="hc-price">P 3,200 <span>/month</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ SEARCH BAR ══════ -->
+<div class="search-bar-wrap" id="searchWrap">
+  <div class="search-bar" style="max-width:900px;margin:0 auto;">
+    <div class="sf">
+      <label>📍 Neighbourhood</label>
+      <input id="s_loc" type="text" placeholder="e.g. Gaborone West, Phase 2...">
+    </div>
+    <div class="sf">
+      <label>🏠 Type</label>
+      <select id="s_type">
+        <option value="">All Types</option>
+        <option>Single Room</option>
+        <option>Bachelor</option>
+        <option>Studio</option>
+        <option>2-Bedroom</option>
+        <option>3-Bedroom House</option>
+        <option>Cottage</option>
+      </select>
+    </div>
+    <div class="sf">
+      <label>💰 Max Budget (P/mo)</label>
+      <select id="s_bgt">
+        <option value="">Any Budget</option>
+        <option value="1000">Up to P 1,000</option>
+        <option value="2000">Up to P 2,000</option>
+        <option value="3500">Up to P 3,500</option>
+        <option value="6000">Up to P 6,000</option>
+        <option value="99999">P 6,000+</option>
+      </select>
+    </div>
+    <button class="btn btn-primary btn-lg" onclick="goSearch()" style="white-space:nowrap;flex-shrink:0;">Search →</button>
+  </div>
+</div>
+
+<!-- ══════ FEATURED LISTINGS ══════ -->
+<section class="section">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:52px;">
+      <span class="section-eyebrow">✨ Featured</span>
+      <h2 class="section-title">Latest Available Properties</h2>
+      <p class="section-sub" style="margin:0 auto;">Handpicked, verified rentals across Gaborone — from affordable rooms to spacious family homes</p>
+    </div>
+    <div class="cards-grid" id="featuredGrid"></div>
+    <div class="text-center" style="margin-top:44px;">
+      <a href="listings.html" class="btn btn-primary btn-lg">View All Listings →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ STUDENT SECTION ══════ -->
+<section class="section section-alt">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;">
+      <div>
+        <span class="section-eyebrow">🎓 For Students</span>
+        <h2 class="section-title">Affordable Housing Near Campus</h2>
+        <p class="section-sub">Whether you're at UB, BOTA, or Limkokwing — we have safe, verified rooms from as low as <strong>P 750/month</strong>. Bills often included.</p>
+        <div style="margin-top:28px;display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:42px;height:42px;border-radius:12px;background:var(--sky-pale);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">💰</div>
+            <div><strong>From P 750/month</strong><br><span style="font-size:0.85rem;color:var(--slate)">Water & electricity often included. No hidden fees.</span></div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:42px;height:42px;border-radius:12px;background:var(--green-pale);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">🔒</div>
+            <div><strong>Verified Landlords</strong><br><span style="font-size:0.85rem;color:var(--slate)">Every landlord is ID-verified before listing.</span></div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:42px;height:42px;border-radius:12px;background:var(--sky-pale);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">🗺️</div>
+            <div><strong>Map-Based Search</strong><br><span style="font-size:0.85rem;color:var(--slate)">See exactly how far each property is from your campus.</span></div>
+          </div>
+        </div>
+        <div style="margin-top:36px;">
+          <a href="listings.html" class="btn btn-green btn-lg">Browse Student Housing →</a>
+        </div>
+      </div>
+      <div class="cards-grid" style="grid-template-columns:1fr;" id="studentGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ HOW IT WORKS ══════ -->
+<section class="section" id="howItWorks">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:56px;">
+      <span class="section-eyebrow">📋 Process</span>
+      <h2 class="section-title">How 267PropertyFinders Works</h2>
+      <p class="section-sub" style="margin:0 auto;">Simple, transparent, and secure from browse to move-in</p>
+    </div>
+    <div class="steps-wrap">
+      <div class="steps-line"></div>
+      <div class="steps">
+        <div class="step-card fade-up">
+          <span class="step-num">01</span>
+          <div class="step-ico">🔍</div>
+          <h3>Browse & Filter</h3>
+          <p>Search by neighbourhood, property type, and budget. Use our real-time map to see exactly where listings are located.</p>
+        </div>
+        <div class="step-card fade-up delay-1">
+          <span class="step-num">02</span>
+          <div class="step-ico">🪪</div>
+          <h3>Register & Verify</h3>
+          <p>Create your account and upload your Omang or Passport. We verify both landlords and tenants for everyone's safety.</p>
+        </div>
+        <div class="step-card fade-up delay-2">
+          <span class="step-num">03</span>
+          <div class="step-ico">💬</div>
+          <h3>Enquire via 267PropertyFinders</h3>
+          <p>We act as your trusted middleman — communicating with landlords on your behalf to find the best match for your needs.</p>
+        </div>
+        <div class="step-card fade-up delay-3">
+          <span class="step-num">04</span>
+          <div class="step-ico">🏠</div>
+          <h3>Move In Safely</h3>
+          <p>Finalise your agreement and pay our small finder's fee of P 200. Welcome to your new SafeHaven!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ LANDLORD vs TENANT ══════ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:52px;">
+      <span class="section-eyebrow">🤝 For Everyone</span>
+      <h2 class="section-title">Built for Landlords & Tenants</h2>
+    </div>
+    <div class="role-split">
+      <div class="role-panel sky-panel">
+        <div class="role-emo">🏢</div>
+        <h3>I'm a Landlord</h3>
+        <p class="role-sub">Reach thousands of verified tenants across Gaborone</p>
+        <ul class="role-list">
+          <li>List and manage unlimited properties</li>
+          <li>Receive and track tenant enquiries</li>
+          <li>Real-time map placement for your listings</li>
+          <li>Tenant screening and verification support</li>
+          <li>Dashboard with analytics and payments</li>
+        </ul>
+        <div class="fee-box">
+          <span class="fee-lbl">Listing fee per property</span>
+          <span class="fee-val">P 150</span>
+        </div>
+        <button class="btn btn-dark btn-full btn-lg" onclick="openModal('registerModal')">Post Your Property →</button>
+      </div>
+      <div class="role-panel green-panel">
+        <div class="role-emo">👤</div>
+        <h3>I'm a Tenant</h3>
+        <p class="role-sub">Find safe, affordable housing near your campus or workplace</p>
+        <ul class="role-list">
+          <li>Browse all verified listings for free</li>
+          <li>Filter by location, type, and budget</li>
+          <li>Send enquiries through 267PropertyFinders (protected)</li>
+          <li>View neighbourhood maps and property details</li>
+          <li>Student-specific listings with bills included</li>
+        </ul>
+        <div class="fee-box">
+          <span class="fee-lbl">Finder's fee (one-time, on placement)</span>
+          <span class="fee-val">P 200</span>
+        </div>
+        <button class="btn btn-dark btn-full btn-lg" onclick="openModal('registerModal')">Find My Home →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ MAP ══════ -->
+<section class="map-section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:40px;">
+      <div>
+        <span class="section-eyebrow">🗺️ Live Map</span>
+        <h2 class="section-title">See Every Property on the Map</h2>
+        <p class="section-sub">Browse listings geographically. Know exactly how far each property is from UB, BCA, BOTA, or your workplace.</p>
+        <a href="listings.html" class="btn btn-sky-outline btn-lg" style="margin-top:28px;background:transparent;color:var(--sky);border:2px solid var(--sky);display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:50px;font-weight:700;font-size:1rem;transition:all 0.22s;">Explore Full Map →</a>
+      </div>
+      <div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:14px;">
+            <span style="font-size:2rem;">🏙️</span>
+            <div><div style="font-weight:700;color:white;font-size:1rem;">All Gaborone Covered</div><div style="font-size:0.83rem;color:rgba(255,255,255,0.5);">From Mogoditshane to Tlokweng</div></div>
+          </div>
+          <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:14px;">
+            <span style="font-size:2rem;">📍</span>
+            <div><div style="font-weight:700;color:white;font-size:1rem;">Exact Property Pins</div><div style="font-size:0.83rem;color:rgba(255,255,255,0.5);">Click any pin for full details</div></div>
+          </div>
+          <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:14px;">
+            <span style="font-size:2rem;">🔄</span>
+            <div><div style="font-weight:700;color:white;font-size:1rem;">Updates in Real Time</div><div style="font-size:0.83rem;color:rgba(255,255,255,0.5);">New listings appear instantly</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-wrap">
+      <div id="homemap"></div>
+      <div class="map-stat-bar">
+        <div class="map-chip"><span class="dot dot-green"></span> Available</div>
+        <div class="map-chip"><span class="dot dot-sky"></span> Coming Soon</div>
+        <div class="map-chip" id="mapCount">Loading...</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ TESTIMONIALS ══════ -->
+<section class="section">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:52px;">
+      <span class="section-eyebrow">💬 Reviews</span>
+      <h2 class="section-title">What Our Users Say</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">Found a room near UB in 4 days. The team handled everything — I just moved in. SafeHaven is a game changer for students!</p>
+        <div class="testi-author"><div class="tav tav-1">T</div><div><div class="t-name">Tebogo M.</div><div class="t-role">UB Student, Gaborone West</div></div></div>
+      </div>
+      <div class="testi-card fade-up delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">As a landlord, I filled all three of my units within 10 days of listing. The verification process means I only get serious tenants.</p>
+        <div class="testi-author"><div class="tav tav-2">B</div><div><div class="t-name">Bontle D.</div><div class="t-role">Landlord, Broadhurst</div></div></div>
+      </div>
+      <div class="testi-card fade-up delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">Moving from South Africa I was worried about scams. SafeHaven's verified listings and middleman service gave me total peace of mind.</p>
+        <div class="testi-author"><div class="tav tav-3">K</div><div><div class="t-name">Kabo S.</div><div class="t-role">Working Professional, Phase 2</div></div></div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">The student housing filter is amazing. Found a furnished room with bills included for only P 900. Highly recommend for BCA students.</p>
+        <div class="testi-author"><div class="tav tav-4">O</div><div><div class="t-name">Onalenna S.</div><div class="t-role">BCA Student, Mogoditshane</div></div></div>
+      </div>
+      <div class="testi-card fade-up delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">I was sceptical at first but the ID verification process made me trust the platform. Found my family's perfect home in Extension 15.</p>
+        <div class="testi-author"><div class="tav tav-5">M</div><div><div class="t-name">Mpho K.</div><div class="t-role">Family Tenant, Extension 15</div></div></div>
+      </div>
+      <div class="testi-card fade-up delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">Fast, professional, and transparent. The P 200 finder's fee is worth every thebe. I'll use SafeHaven every time I move.</p>
+        <div class="testi-author"><div class="tav tav-6">L</div><div><div class="t-name">Lesego T.</div><div class="t-role">Nurse, Phakalane</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CTA BANNER ══════ -->
+<section class="section-sm" style="background:linear-gradient(135deg,var(--sky-deep) 0%,#01579B 50%,var(--green-deep) 100%);padding:72px 0;">
+  <div class="container text-center">
+    <h2 class="section-title" style="color:white;margin-bottom:14px;">Ready to Find Your 267PropertyFinders?</h2>
+    <p style="color:rgba(255,255,255,0.75);font-size:1.05rem;max-width:480px;margin:0 auto 36px;line-height:1.75;">Join thousands of Batswana who found safe, affordable housing through SafeHaven Rentals.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="listings.html" class="btn btn-ghost btn-lg">Browse Listings</a>
+      <button onclick="openModal('registerModal')" class="btn btn-green btn-lg">Register Free →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER & MODALS INJECTED BY JS -->
+<div id="footerPlaceholder"></div>
+<div id="modalsPlaceholder"></div>
+
+<!-- Leaflet -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+<script src="partials.js"></script>
+<script>
+window.addEventListener('partialsReady', () => {
+  // Homepage map
+  const map = L.map('homemap').setView([-24.6536, 25.9088], 12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{ attribution:'© OpenStreetMap contributors', maxZoom:18 }).addTo(map);
+  const ico = L.divIcon({ html:'<div style="background:#4CAF50;border:2px solid white;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:0.8rem;box-shadow:0 2px 8px rgba(0,0,0,0.3)">🏠</div>', iconSize:[28,28], iconAnchor:[14,14], className:'' });
+  SH.listings.filter(l=>l.status==='available').forEach(l=>{
+    L.marker([l.lat,l.lng],{icon:ico}).addTo(map).bindPopup(`<b>${l.title}</b><br>P ${l.rent.toLocaleString()}/mo<br><small>${l.neighborhood}</small><br><a href="pages/listing-detail.html" onclick="localStorage.setItem('sh_view',${l.id})">View →</a>`);
+  });
+  const cnt = SH.listings.filter(l=>l.status==='available').length;
+  document.getElementById('mapCount').textContent = cnt+' active listings';
+});
+</script>
+</body>
+</html>

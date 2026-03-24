@@ -1,0 +1,260 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tenant Dashboard — 267PropertyFinders</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="navPlaceholder"></div>
+<div class="dash-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="dash-sidebar">
+    <div class="dash-user-card">
+      <div class="dav" id="dashAvatar">T</div>
+      <div class="dname" id="dashName">Tenant</div>
+      <span class="drole drole-tenant">👤 Tenant</span>
+    </div>
+    <div class="dash-section-label">My Home Search</div>
+    <ul class="dash-menu">
+      <li><a href="#" onclick="showPage('overview')" class="active dplink" data-p="overview"><span class="mi">📊</span> Dashboard</a></li>
+      <li><a href="#" onclick="showPage('search')" class="dplink" data-p="search"><span class="mi">🔍</span> Find a Home</a></li>
+      <li><a href="#" onclick="showPage('saved')" class="dplink" data-p="saved"><span class="mi">❤️</span> Saved Properties</a></li>
+      <li><a href="#" onclick="showPage('enquiries')" class="dplink" data-p="enquiries"><span class="mi">💬</span> My Enquiries</a></li>
+    </ul>
+    <div class="dash-section-label">Account</div>
+    <ul class="dash-menu">
+      <li><a href="#" onclick="showPage('profile')" class="dplink" data-p="profile"><span class="mi">👤</span> My Profile</a></li>
+      <li><a href="#" onclick="showPage('verify')" class="dplink" data-p="verify"><span class="mi">🪪</span> Verification</a></li>
+      <li><a href="#" onclick="showPage('payments')" class="dplink" data-p="payments"><span class="mi">💳</span> Payments</a></li>
+      <li><a href="listings.html"><span class="mi">🏠</span> Browse All Listings</a></li>
+      <li><a href="#" onclick="logout()"><span class="mi">🚪</span> Logout</a></li>
+    </ul>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="dash-main">
+
+    <!-- OVERVIEW -->
+    <div class="dash-page active" id="p-overview">
+      <div class="dash-title" id="d-welcome">Welcome! 👋</div>
+      <div class="dash-subtitle">Here's your 267PropertyFinders housing search at a glance</div>
+      <div id="unverifiedAlert"></div>
+
+      <div class="kpi-row">
+        <div class="kpi-box"><div class="kpi-label">Saved Properties</div><div class="kpi-val" id="k-saved">3</div><div class="kpi-meta">In your wishlist</div></div>
+        <div class="kpi-box"><div class="kpi-label">Enquiries Sent</div><div class="kpi-val">2</div><div class="kpi-meta">↑ 1 pending reply</div></div>
+        <div class="kpi-box"><div class="kpi-label">New Matches</div><div class="kpi-val" id="k-matches">0</div><div class="kpi-meta">Based on preferences</div></div>
+        <div class="kpi-box"><div class="kpi-label">Viewings Booked</div><div class="kpi-val">1</div><div class="kpi-meta">This week</div></div>
+      </div>
+
+      <!-- Recommended -->
+      <div class="card-panel">
+        <div class="card-panel-head"><h3>🏠 Recommended For You</h3><a href="listings.html" class="btn btn-sm btn-primary">View All →</a></div>
+        <div class="card-panel-body">
+          <div class="cards-grid" id="rec-grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FIND A HOME -->
+    <div class="dash-page" id="p-search">
+      <div class="dash-title">Find a Home</div>
+      <div class="dash-subtitle">Set your preferences and browse matched properties</div>
+      <div style="display:grid;grid-template-columns:280px 1fr;gap:28px;">
+        <div style="background:var(--white);border-radius:var(--radius-lg);padding:28px;border:1.5px solid var(--border);box-shadow:var(--shadow-sm);">
+          <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:20px;">🎯 My Preferences</h3>
+          <div class="form-group"><label>Neighbourhood</label>
+            <select id="p_area" onchange="filterRec()"><option value="">Any</option><option>Gaborone West</option><option>Phase 2</option><option>Broadhurst</option><option>Block 8</option><option>Extension 15</option><option>Tlokweng</option><option>Mogoditshane</option><option>Old Naledi</option></select></div>
+          <div class="form-group"><label>Property Type</label>
+            <select id="p_type" onchange="filterRec()"><option value="">Any</option><option>Single Room</option><option>Bachelor</option><option>Studio</option><option>2-Bedroom</option><option>3-Bedroom House</option><option>Cottage</option></select></div>
+          <div class="form-group">
+            <label>Max Budget (P/mo)</label>
+            <input type="range" id="p_bgt" min="500" max="10000" step="100" value="5000" style="width:100%;accent-color:var(--sky);" oninput="document.getElementById('p_bgt_lbl').textContent=parseInt(this.value).toLocaleString();filterRec()">
+            <div style="font-size:0.8rem;color:var(--slate);text-align:right;">P <strong id="p_bgt_lbl">5,000</strong></div>
+          </div>
+          <div class="form-group">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.88rem;">
+              <input type="checkbox" id="p_student" style="width:16px;height:16px;accent-color:var(--green);" onchange="filterRec()">
+              🎓 Student-Friendly Only
+            </label>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="filterRec()">Search Properties</button>
+        </div>
+        <div>
+          <div style="font-size:0.82rem;color:var(--slate);margin-bottom:14px;" id="rec-count">Loading...</div>
+          <div class="cards-grid" id="pref-grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAVED -->
+    <div class="dash-page" id="p-saved">
+      <div class="dash-title">Saved Properties ❤️</div>
+      <div class="dash-subtitle">Properties you've bookmarked for later</div>
+      <div class="cards-grid" id="saved-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr));"></div>
+    </div>
+
+    <!-- ENQUIRIES -->
+    <div class="dash-page" id="p-enquiries">
+      <div class="dash-title">My Enquiries</div>
+      <div class="dash-subtitle">Track all your property enquiries and viewings</div>
+      <div class="card-panel">
+        <div class="card-panel-body" style="display:flex;flex-direction:column;gap:14px;">
+          <div style="background:var(--green-pale);border:1.5px solid var(--green-soft);border-radius:var(--radius);padding:18px 22px;display:flex;gap:16px;align-items:flex-start;">
+            <div style="font-size:2rem;">🏠</div>
+            <div style="flex:1;">
+              <div style="font-weight:700;">Studio — Gaborone West</div>
+              <div style="font-size:0.83rem;color:var(--slate);margin-top:2px;">Enquired 2 days ago · Viewing booked: <strong>Wednesday 22 Jan, 2pm</strong></div>
+            </div>
+            <span class="status-pill sp-green">Viewing Booked</span>
+          </div>
+          <div style="background:var(--sky-pale);border:1.5px solid var(--sky-soft);border-radius:var(--radius);padding:18px 22px;display:flex;gap:16px;align-items:flex-start;">
+            <div style="font-size:2rem;">🏘️</div>
+            <div style="flex:1;">
+              <div style="font-weight:700;">Single Room — Phase 2</div>
+              <div style="font-size:0.83rem;color:var(--slate);margin-top:2px;">Enquired 4 days ago · SafeHaven team following up with landlord</div>
+            </div>
+            <span class="status-pill sp-blue">Pending</span>
+          </div>
+          <div style="background:var(--off-white);border:1.5px solid var(--border);border-radius:var(--radius);padding:18px 22px;display:flex;gap:16px;align-items:flex-start;">
+            <div style="font-size:2rem;">🏡</div>
+            <div style="flex:1;">
+              <div style="font-weight:700;">3-Bedroom House — Extension 15</div>
+              <div style="font-size:0.83rem;color:var(--slate);margin-top:2px;">Enquired 1 week ago · Not suitable — price too high</div>
+            </div>
+            <span class="status-pill sp-gray">Closed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="dash-page" id="p-profile">
+      <div class="dash-title">My Profile</div>
+      <div class="dash-subtitle">Manage your personal information</div>
+      <div style="max-width:600px;background:var(--white);border-radius:var(--radius-xl);padding:40px;box-shadow:var(--shadow);border:1.5px solid var(--border);">
+        <div class="form-row">
+          <div class="form-group"><label>Full Name</label><input type="text" id="pr_name" placeholder="Your name"></div>
+          <div class="form-group"><label>Phone</label><input type="tel" id="pr_phone" placeholder="+267 71 000 000"></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" id="pr_email" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Are you a student?</label>
+          <select><option>Yes — currently enrolled</option><option>No — working professional</option><option>Prefer not to say</option></select></div>
+        <div class="form-group"><label>Institution (if student)</label><input type="text" placeholder="e.g. University of Botswana"></div>
+        <button class="btn btn-primary btn-full btn-lg" onclick="saveProfile()">Save Changes</button>
+      </div>
+    </div>
+
+    <!-- VERIFICATION -->
+    <div class="dash-page" id="p-verify">
+      <div class="dash-title">Identity Verification</div>
+      <div class="dash-subtitle">Upload your documents to verify your account and access all features</div>
+      <div style="max-width:600px;">
+        <div class="alert-bar alert-info" style="margin-bottom:24px;">
+          <span class="alert-ico">🔒</span>
+          <div><strong>Why we need this</strong><p>Verification protects you from fraud and builds trust with landlords. Your data is encrypted and never shared without your consent.</p></div>
+        </div>
+        <div style="background:var(--white);border-radius:var(--radius-xl);padding:40px;border:1.5px solid var(--border);box-shadow:var(--shadow);">
+          <div class="form-group"><label>Document Type</label><select><option>Omang (National ID)</option><option>Passport</option></select></div>
+          <div class="form-row">
+            <div class="form-group"><label>📸 Front of Document</label><label class="upload-zone"><div class="uz-icon">📷</div><p>Front side</p><input type="file" accept="image/*,application/pdf"></label></div>
+            <div class="form-group"><label>📸 Back of Document</label><label class="upload-zone"><div class="uz-icon">📷</div><p>Back side</p><input type="file" accept="image/*,application/pdf"></label></div>
+          </div>
+          <div class="form-group"><label>📄 Proof of Employment or Student Card (Optional)</label><label class="upload-zone"><div class="uz-icon">📄</div><p>Payslip, employer letter, or student ID</p><input type="file" accept="image/*,application/pdf"></label></div>
+          <button class="btn btn-green btn-full btn-lg" onclick="toast('Documents submitted! Verified within 24 hours.','success')">Submit for Verification</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAYMENTS -->
+    <div class="dash-page" id="p-payments">
+      <div class="dash-title">Payments</div>
+      <div class="dash-subtitle">Your transaction history with SafeHaven Rentals</div>
+      <div class="alert-bar alert-info" style="margin-bottom:24px;max-width:700px;">
+        <span class="alert-ico">💡</span>
+        <div><strong>Finder's Fee: P 200 (one-time)</strong><p>This fee is only charged after we successfully place you in a property. Browsing and enquiring is always free.</p></div>
+      </div>
+      <div class="card-panel" style="max-width:700px;">
+        <div class="card-panel-head"><h3>Transaction History</h3></div>
+        <div class="card-panel-body" style="text-align:center;padding:48px;color:var(--slate);">
+          <div style="font-size:3rem;margin-bottom:12px;">💳</div>
+          <h3>No transactions yet</h3>
+          <p style="font-size:0.88rem;margin-top:8px;">The P 200 finder's fee will appear here after you are successfully placed in a property.</p>
+          <a href="listings.html" class="btn btn-primary btn-sm" style="margin-top:16px;display:inline-flex;">Browse Properties →</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+<div id="modalsPlaceholder"></div>
+<script src="app.js"></script>
+<script src="partials.js"></script>
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.dash-page').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.dplink').forEach(l=>l.classList.remove('active'));
+    document.getElementById('p-'+id)?.classList.add('active');
+    document.querySelector(`.dplink[data-p="${id}"]`)?.classList.add('active');
+  }
+
+  function filterRec() {
+    const area = document.getElementById('p_area')?.value||'';
+    const type = document.getElementById('p_type')?.value||'';
+    const bgt  = parseInt(document.getElementById('p_bgt')?.value||9999);
+    const stu  = document.getElementById('p_student')?.checked;
+    let r = SH.listings.filter(l=>l.status==='available');
+    if (area) r = r.filter(l=>l.neighborhood===area);
+    if (type) r = r.filter(l=>l.type===type);
+    r = r.filter(l=>l.rent<=bgt);
+    if (stu)  r = r.filter(l=>l.student);
+    const g = document.getElementById('pref-grid');
+    const c = document.getElementById('rec-count');
+    if (g) { renderListingsGrid('pref-grid', r); }
+    if (c) c.textContent = `${r.length} propert${r.length===1?'y':'ies'} matching your preferences`;
+    document.getElementById('k-matches').textContent = r.length;
+  }
+
+  function saveProfile() {
+    if (SH.user) {
+      SH.user.name  = document.getElementById('pr_name').value  || SH.user.name;
+      SH.user.phone = document.getElementById('pr_phone').value || SH.user.phone;
+      SH.user.email = document.getElementById('pr_email').value || SH.user.email;
+      save();
+      toast('Profile updated successfully!','success');
+    }
+  }
+
+  window.addEventListener('partialsReady', () => {
+    if (!SH.user || SH.user.role !== 'tenant') { window.location.href = '../index.html'; return; }
+    const nm = SH.user.name;
+    document.getElementById('dashAvatar').textContent = nm[0].toUpperCase();
+    document.getElementById('dashName').textContent    = nm;
+    document.getElementById('d-welcome').textContent  = `Welcome, ${nm.split(' ')[0]}! 👋`;
+
+    // Profile prefill
+    document.getElementById('pr_name').value  = SH.user.name  || '';
+    document.getElementById('pr_email').value = SH.user.email || '';
+    document.getElementById('pr_phone').value = SH.user.phone || '';
+
+    if (!SH.user.verified) {
+      document.getElementById('unverifiedAlert').innerHTML = `<div class="alert-bar alert-warning" style="margin-bottom:24px;"><span class="alert-ico">⚠️</span><div><strong>Verify Your Account</strong><p>Upload your ID documents to unlock full access. <a href="#" onclick="showPage('verify')">Verify now →</a></p></div></div>`;
+    }
+
+    // Recommended grid
+    const avail = SH.listings.filter(l=>l.status==='available');
+    renderListingsGrid('rec-grid', avail.slice(0,3));
+    document.getElementById('k-matches').textContent = avail.length;
+
+    // Saved grid (student listings as demo saved)
+    renderListingsGrid('saved-grid', SH.listings.filter(l=>l.student).slice(0,4));
+    document.getElementById('k-saved').textContent = SH.listings.filter(l=>l.student).slice(0,4).length;
+
+    // Pref grid
+    filterRec();
+  });
+</script>
+</body>
+</html>

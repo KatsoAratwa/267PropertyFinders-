@@ -1,0 +1,188 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — 267PropertyFinders</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { background:var(--off-white); }
+    .reg-page { max-width:720px; margin:0 auto; padding:calc(var(--nav-height) + 48px) 24px 80px; }
+    .reg-header { text-align:center; margin-bottom:40px; }
+    .reg-card { background:var(--white); border-radius:var(--radius-xl); padding:48px; box-shadow:var(--shadow-lg); border:1.5px solid var(--border); }
+    .form-section { margin-bottom:32px; padding-bottom:28px; border-bottom:1.5px solid var(--border); }
+    .form-section:last-child { border:none; margin-bottom:0; }
+    .form-section-title { font-size:1rem; font-weight:700; margin-bottom:20px; display:flex; align-items:center; gap:8px; }
+    .step-indicator { display:flex; gap:0; margin-bottom:36px; }
+    .si-step { flex:1; text-align:center; padding:12px; border-bottom:3px solid var(--border); font-size:0.8rem; font-weight:600; color:var(--slate); transition:all var(--transition); }
+    .si-step.done  { border-color:var(--green); color:var(--green-deep); }
+    .si-step.active{ border-color:var(--sky-deep); color:var(--sky-deep); }
+  </style>
+</head>
+<body>
+<div id="navPlaceholder"></div>
+<div class="reg-page">
+  <div class="reg-header">
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:20px;">
+      <div style="width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--sky-deep),var(--green));display:flex;align-items:center;justify-content:center;font-size:1.3rem;">🏠</div>
+      <span style="font-family:var(--font-display);font-weight:700;font-size:1.3rem;">267PropertyFinders</span>
+    </div>
+    <span class="section-eyebrow">✨ Join Free</span>
+    <h1 class="section-title">Create Your Account</h1>
+    <p class="section-sub" style="margin:0 auto;">Choose your role and complete verification to get started</p>
+  </div>
+
+  <div class="reg-card">
+    <!-- Role select -->
+    <div class="form-section">
+      <div class="form-section-title">👤 I am a...</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;" id="regRoleCards">
+        <div class="role-card-btn tenant-card active" style="border:2px solid var(--green);background:var(--green-pale);border-radius:var(--radius);padding:22px 18px;text-align:center;cursor:pointer;transition:all var(--transition);" onclick="setRegRole('tenant',this)" data-role="tenant">
+          <span style="font-size:2.2rem;display:block;margin-bottom:8px;">👤</span>
+          <strong>Tenant</strong><br>
+          <span style="font-size:0.78rem;color:var(--slate);">Looking for a place to rent</span>
+        </div>
+        <div class="role-card-btn landlord-card" style="border:2px solid var(--border);border-radius:var(--radius);padding:22px 18px;text-align:center;cursor:pointer;transition:all var(--transition);background:var(--off-white);" onclick="setRegRole('landlord',this)" data-role="landlord">
+          <span style="font-size:2.2rem;display:block;margin-bottom:8px;">🏢</span>
+          <strong>Landlord</strong><br>
+          <span style="font-size:0.78rem;color:var(--slate);">I have a property to list</span>
+        </div>
+      </div>
+    </div>
+
+    <form onsubmit="doRegister(event)" id="regForm">
+      <!-- Personal Info -->
+      <div class="form-section">
+        <div class="form-section-title">📋 Personal Information</div>
+        <div class="form-row">
+          <div class="form-group"><label>Full Name <span class="required-star">*</span></label><input id="r_name" type="text" required placeholder="Bontle Dithebe"></div>
+          <div class="form-group"><label>Phone Number <span class="required-star">*</span></label><input id="r_phone" type="tel" required placeholder="+267 71 000 000"></div>
+        </div>
+        <div class="form-group"><label>Email Address <span class="required-star">*</span></label><input id="r_email" type="email" required placeholder="your@email.com"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Password <span class="required-star">*</span></label><input id="r_pass" type="password" required minlength="8" placeholder="Min 8 characters"></div>
+          <div class="form-group"><label>Confirm Password <span class="required-star">*</span></label><input id="r_pass2" type="password" required placeholder="Repeat password"></div>
+        </div>
+      </div>
+
+      <!-- ID Verification -->
+      <div class="form-section">
+        <div class="form-section-title">🪪 Identity Verification</div>
+        <div class="alert-bar alert-info" style="margin-bottom:20px;">
+          <span class="alert-ico">🔒</span>
+          <div><strong>Why do we need this?</strong><p>267PropertyFinders verifies all users to protect both landlords and tenants from fraud. Your documents are encrypted and never shared without your consent.</p></div>
+        </div>
+        <div class="form-group"><label>ID Document Type <span class="required-star">*</span></label>
+          <select id="r_idtype">
+            <option value="omang">Omang (National Identity Card)</option>
+            <option value="passport">Passport</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>📸 Front of Document <span class="required-star">*</span></label>
+            <label class="upload-zone">
+              <div class="uz-icon">📷</div>
+              <p>Upload front of Omang / Passport</p>
+              <span>JPG, PNG or PDF — max 5MB</span>
+              <input type="file" accept="image/*,application/pdf">
+            </label>
+          </div>
+          <div class="form-group">
+            <label>📸 Back of Document <span class="required-star">*</span></label>
+            <label class="upload-zone">
+              <div class="uz-icon">📷</div>
+              <p>Upload back of Omang / Passport</p>
+              <span>JPG, PNG or PDF — max 5MB</span>
+              <input type="file" accept="image/*,application/pdf">
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>📄 Proof of Employment or Student Card <span style="font-weight:400;color:var(--slate)">(Optional but recommended)</span></label>
+          <label class="upload-zone">
+            <div class="uz-icon">📄</div>
+            <p>Payslip, employment letter, student ID or school letter</p>
+            <span>Speeds up your account verification. JPG, PNG or PDF.</span>
+            <input type="file" accept="image/*,application/pdf">
+          </label>
+          <p class="field-hint">Uploading this document helps us verify your account faster — usually within 2 hours instead of 24.</p>
+        </div>
+      </div>
+
+      <!-- Landlord-only extras (shown conditionally) -->
+      <div class="form-section" id="landlordExtras" style="display:none;">
+        <div class="form-section-title">🏠 Property Information (Landlord)</div>
+        <div class="form-group"><label>Do you currently have a property to list?</label>
+          <select id="r_hasprop"><option value="yes">Yes, I want to list immediately</option><option value="later">No, I'll list later from my dashboard</option></select>
+        </div>
+        <div class="form-group">
+          <label>📄 Proof of Property Ownership (Optional)</label>
+          <label class="upload-zone">
+            <div class="uz-icon">🏠</div>
+            <p>Title deed, lease agreement, or council allocation letter</p>
+            <span>Speeds up listing approval</span>
+            <input type="file" accept="image/*,application/pdf">
+          </label>
+        </div>
+        <div class="alert-bar alert-info" style="margin:0;">
+          <span class="alert-ico">💳</span>
+          <div><strong>Listing Fee: P 150 per property</strong><p>You will be prompted to pay once you submit your first listing from your dashboard.</p></div>
+        </div>
+      </div>
+
+      <!-- Fee notice for tenants -->
+      <div class="form-section" id="tenantNotice">
+        <div class="alert-bar alert-success">
+          <span class="alert-ico">✅</span>
+          <div><strong>Finder's Fee: P 200 (one-time)</strong><p>This fee is only charged after we successfully place you in a property. Browsing and enquiring is completely free.</p></div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+        <input type="checkbox" id="r_terms" required style="width:16px;height:16px;accent-color:var(--sky-deep);">
+        <label for="r_terms" style="font-size:0.85rem;color:var(--slate);">I agree to 267PropertyFinders's <a href="#" style="color:var(--sky-deep);font-weight:600;">Terms of Service</a> and <a href="#" style="color:var(--sky-deep);font-weight:600;">Privacy Policy</a></label>
+      </div>
+
+      <button type="submit" class="btn btn-green btn-full btn-lg">Create My Account →</button>
+      <p class="form-note" style="margin-top:16px;">Already have an account? <a href="login.html" style="color:var(--sky-deep);font-weight:700;">Login here →</a></p>
+    </form>
+  </div>
+</div>
+<div id="footerPlaceholder"></div>
+<div id="modalsPlaceholder"></div>
+<script src="app.js"></script>
+<script src="partials.js"></script>
+<script>
+  let regRole = 'tenant';
+  function setRegRole(r, el) {
+    regRole = r;
+    document.querySelectorAll('#regRoleCards > div').forEach(d => {
+      d.style.border = '2px solid var(--border)';
+      d.style.background = 'var(--off-white)';
+    });
+    if (r === 'tenant') { el.style.border='2px solid var(--green)'; el.style.background='var(--green-pale)'; }
+    else { el.style.border='2px solid var(--sky-deep)'; el.style.background='var(--sky-pale)'; }
+    document.getElementById('landlordExtras').style.display = r === 'landlord' ? 'block' : 'none';
+    document.getElementById('tenantNotice').style.display   = r === 'tenant'   ? 'block' : 'none';
+  }
+  function doRegister(e) {
+    e.preventDefault();
+    const p1 = document.getElementById('r_pass').value;
+    const p2 = document.getElementById('r_pass2').value;
+    if (p1 !== p2) { toast('Passwords do not match.','error'); return; }
+    const res = register({
+      name: document.getElementById('r_name').value,
+      email: document.getElementById('r_email').value,
+      password: p1,
+      phone: document.getElementById('r_phone').value,
+      idType: document.getElementById('r_idtype').value,
+      role: regRole,
+    });
+    if (res.ok) {
+      toast('Account created! Redirecting to your dashboard...','success');
+      setTimeout(() => { window.location.href = regRole === 'landlord' ? 'landlord.html' : 'tenant.html'; }, 1000);
+    } else { toast(res.msg, 'error'); }
+  }
+</script>
+</body>
+</html>

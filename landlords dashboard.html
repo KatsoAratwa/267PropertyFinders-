@@ -1,0 +1,295 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landlord Dashboard — 267PropertyFinders</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="navPlaceholder"></div>
+<div class="dash-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="dash-sidebar">
+    <div class="dash-user-card">
+      <div class="dav" id="dashAvatar">L</div>
+      <div class="dname" id="dashName">Landlord</div>
+      <span class="drole drole-landlord">🏢 Landlord</span>
+    </div>
+    <div class="dash-section-label">Overview</div>
+    <ul class="dash-menu">
+      <li><a href="#" onclick="showPage('overview')" class="active dplink" data-p="overview"><span class="mi">📊</span> Dashboard</a></li>
+      <li><a href="#" onclick="showPage('listings')" class="dplink" data-p="listings"><span class="mi">🏠</span> My Listings</a></li>
+      <li><a href="#" onclick="showPage('enquiries')" class="dplink" data-p="enquiries"><span class="mi">💬</span> Enquiries</a></li>
+      <li><a href="#" onclick="showPage('add')" class="dplink" data-p="add"><span class="mi">➕</span> Add New Listing</a></li>
+    </ul>
+    <div class="dash-section-label">Account</div>
+    <ul class="dash-menu">
+      <li><a href="#" onclick="showPage('verify')" class="dplink" data-p="verify"><span class="mi">🪪</span> Verification</a></li>
+      <li><a href="#" onclick="showPage('payments')" class="dplink" data-p="payments"><span class="mi">💳</span> Payments</a></li>
+      <li><a href="index.html"><span class="mi">🏠</span> Back to Site</a></li>
+      <li><a href="#" onclick="logout()"><span class="mi">🚪</span> Logout</a></li>
+    </ul>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="dash-main">
+
+    <!-- OVERVIEW -->
+    <div class="dash-page active" id="p-overview">
+      <div class="dash-title" id="d-welcome">Welcome back! 👋</div>
+      <div class="dash-subtitle">Here's a summary of your SafeHaven account</div>
+      <div id="unverifiedAlert"></div>
+      <div class="kpi-row">
+        <div class="kpi-box"><div class="kpi-label">Active Listings</div><div class="kpi-val" id="k-active">0</div><div class="kpi-meta">↑ Live on platform</div></div>
+        <div class="kpi-box"><div class="kpi-label">Total Views</div><div class="kpi-val">248</div><div class="kpi-meta">↑ This month</div></div>
+        <div class="kpi-box"><div class="kpi-label">New Enquiries</div><div class="kpi-val">6</div><div class="kpi-meta">↑ 2 today</div></div>
+        <div class="kpi-box"><div class="kpi-label">Units Rented</div><div class="kpi-val" id="k-rented">0</div><div class="kpi-meta">Via 267PropertyFinders</div></div>
+      </div>
+      <div class="card-panel">
+        <div class="card-panel-head"><h3>My Properties (Overview)</h3><button class="btn btn-sm btn-primary" onclick="showPage('add')">+ Add Listing</button></div>
+        <div class="card-panel-body" style="padding:0;">
+          <table class="data-table"><thead><tr><th>Property</th><th>Type</th><th>Rent/mo</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="ov-table"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- MY LISTINGS -->
+    <div class="dash-page" id="p-listings">
+      <div class="dash-title">My Listings</div>
+      <div class="dash-subtitle">Manage all your rental properties</div>
+      <div class="card-panel">
+        <div class="card-panel-head"><h3>All Properties</h3><button class="btn btn-sm btn-primary" onclick="showPage('add')">+ New Listing</button></div>
+        <div class="card-panel-body" style="padding:0;">
+          <table class="data-table"><thead><tr><th>Title</th><th>Area</th><th>Type</th><th>Rent</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="ll-table"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENQUIRIES -->
+    <div class="dash-page" id="p-enquiries">
+      <div class="dash-title">Tenant Enquiries</div>
+      <div class="dash-subtitle">Messages from potential tenants via 267PropertyFinders</div>
+      <div class="card-panel">
+        <div class="card-panel-body">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:16px;background:var(--off-white);border-radius:var(--radius);border:1.5px solid var(--border);">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--sky-deep));display:flex;align-items:center;justify-content:center;font-weight:700;color:white;">T</div>
+                <div><div style="font-weight:700;font-size:0.92rem;">Tebogo Mokoena</div><div style="font-size:0.82rem;color:var(--slate);">Enquiry: Studio in Gaborone West</div><div style="font-size:0.75rem;color:var(--slate);margin-top:2px;">2 hours ago</div></div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span class="status-pill sp-blue">New</span>
+                <button class="btn btn-sm btn-primary" onclick="toast('Opening message thread...','info')">Reply</button>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:16px;background:var(--off-white);border-radius:var(--radius);border:1.5px solid var(--border);">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green-deep));display:flex;align-items:center;justify-content:center;font-weight:700;color:white;">K</div>
+                <div><div style="font-weight:700;font-size:0.92rem;">Kabo Seitshiro</div><div style="font-size:0.82rem;color:var(--slate);">Enquiry: 2-Bedroom Flat, Broadhurst</div><div style="font-size:0.75rem;color:var(--slate);margin-top:2px;">Yesterday</div></div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span class="status-pill sp-green">Replied</span>
+                <button class="btn btn-sm btn-outline" onclick="toast('Opening thread...','info')">View</button>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:16px;background:var(--off-white);border-radius:var(--radius);border:1.5px solid var(--border);">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#AB47BC,#7B1FA2);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;">O</div>
+                <div><div style="font-weight:700;font-size:0.92rem;">Onalenna Setlhabi</div><div style="font-size:0.82rem;color:var(--slate);">Enquiry: Cottage, Tlokweng</div><div style="font-size:0.75rem;color:var(--slate);margin-top:2px;">3 days ago</div></div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span class="status-pill sp-gray">Closed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD LISTING -->
+    <div class="dash-page" id="p-add">
+      <div class="dash-title">Add New Listing</div>
+      <div class="dash-subtitle">Fill in the form below to publish your property on 267PropertyFinders</div>
+      <div style="max-width:700px;">
+        <form onsubmit="submitListing(event)" style="background:var(--white);border-radius:var(--radius-xl);padding:40px;box-shadow:var(--shadow);border:1.5px solid var(--border);">
+          <div style="font-size:0.88rem;font-weight:700;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);">📋 Property Details</div>
+          <div class="form-group"><label>Property Title <span class="required-star">*</span></label><input id="a_title" type="text" required placeholder="e.g. Cosy Studio — Gaborone West"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Type <span class="required-star">*</span></label>
+              <select id="a_type" required><option value="">Select...</option><option>Single Room</option><option>Bachelor</option><option>Studio</option><option>2-Bedroom</option><option>3-Bedroom House</option><option>Cottage</option></select>
+            </div>
+            <div class="form-group"><label>Neighbourhood <span class="required-star">*</span></label>
+              <select id="a_area" required><option value="">Select...</option><option>Gaborone West</option><option>Phase 2</option><option>Broadhurst</option><option>Block 8</option><option>Extension 15</option><option>Tlokweng</option><option>Mogoditshane</option><option>Old Naledi</option><option>Phakalane</option></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Monthly Rent (BWP) <span class="required-star">*</span></label><input id="a_rent" type="number" required min="200" placeholder="e.g. 1500"></div>
+            <div class="form-group"><label>Size (m²)</label><input id="a_size" type="number" placeholder="e.g. 45"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Bedrooms</label><input id="a_beds" type="number" min="1" value="1"></div>
+            <div class="form-group"><label>Bathrooms</label><input id="a_baths" type="number" min="1" value="1"></div>
+          </div>
+          <div class="form-group"><label>Description</label><textarea id="a_desc" rows="4" placeholder="Describe the property in detail..."></textarea></div>
+          <div class="form-group">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.88rem;">
+              <input type="checkbox" id="a_student" style="width:16px;height:16px;accent-color:var(--green);">
+              🎓 This property is suitable for students (affordable, near campus)
+            </label>
+          </div>
+
+          <div style="font-size:0.88rem;font-weight:700;margin:24px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--border);">📸 Property Photos</div>
+          <div class="form-group">
+            <label class="upload-zone"><div class="uz-icon">📷</div><p>Upload property photos (up to 10 images)</p><span>JPG or PNG — max 5MB each</span><input type="file" accept="image/*" multiple></label>
+          </div>
+
+          <div style="font-size:0.88rem;font-weight:700;margin:24px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--border);">🏠 Proof of Ownership</div>
+          <div class="form-group">
+            <label class="upload-zone"><div class="uz-icon">📄</div><p>Title deed, lease agreement, or council allocation letter</p><span>PDF or image — required for listing approval</span><input type="file" accept="image/*,application/pdf"></label>
+          </div>
+
+          <div class="alert-bar alert-info" style="margin:24px 0;">
+            <span class="alert-ico">💳</span>
+            <div><strong>Listing Fee: P 150 per property</strong><p>You will be redirected to payment after submission. Listing goes live after payment and our 24-hour review.</p></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg">Submit Listing → P 150</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- VERIFICATION -->
+    <div class="dash-page" id="p-verify">
+      <div class="dash-title">Identity Verification</div>
+      <div class="dash-subtitle">Upload your documents to verify your landlord account</div>
+      <div style="max-width:600px;">
+        <div class="alert-bar alert-info" style="margin-bottom:24px;">
+          <span class="alert-ico">🔒</span>
+          <div><strong>Why verification matters</strong><p>Verified landlords get a ✅ badge on all their listings, increasing trust and enquiry rates by up to 3x.</p></div>
+        </div>
+        <div style="background:var(--white);border-radius:var(--radius-xl);padding:40px;border:1.5px solid var(--border);box-shadow:var(--shadow);">
+          <div class="form-group"><label>Document Type</label><select><option>Omang (National ID)</option><option>Passport</option></select></div>
+          <div class="form-row">
+            <div class="form-group"><label>📸 Front of Document</label><label class="upload-zone"><div class="uz-icon">📷</div><p>Front side</p><input type="file" accept="image/*,application/pdf"></label></div>
+            <div class="form-group"><label>📸 Back of Document</label><label class="upload-zone"><div class="uz-icon">📷</div><p>Back side</p><input type="file" accept="image/*,application/pdf"></label></div>
+          </div>
+          <div class="form-group"><label>📄 Proof of Property Ownership</label><label class="upload-zone"><div class="uz-icon">📄</div><p>Title deed, lease, or council letter</p><input type="file" accept="image/*,application/pdf"></label></div>
+          <button class="btn btn-green btn-full btn-lg" onclick="toast('Documents submitted for review. Verified within 24 hours.','success')">Submit for Verification</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAYMENTS -->
+    <div class="dash-page" id="p-payments">
+      <div class="dash-title">Payments</div>
+      <div class="dash-subtitle">Track your listing fees and transactions</div>
+      <div class="card-panel">
+        <div class="card-panel-head"><h3>Transaction History</h3></div>
+        <div class="card-panel-body" style="padding:0;">
+          <table class="data-table">
+            <thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>15 Jan 2025</td><td>Listing Fee — Studio, Gaborone West</td><td>P 150</td><td><span class="status-pill sp-green">Paid</span></td></tr>
+              <tr><td>22 Jan 2025</td><td>Listing Fee — 2-Bedroom, Broadhurst</td><td>P 150</td><td><span class="status-pill sp-green">Paid</span></td></tr>
+              <tr><td>10 Feb 2025</td><td>Listing Fee — Cottage, Tlokweng</td><td>P 150</td><td><span class="status-pill sp-orange">Pending</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div id="modalsPlaceholder"></div>
+<script src="app.js"></script>
+<script src="partials.js"></script>
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.dash-page').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.dplink').forEach(l=>l.classList.remove('active'));
+    document.getElementById('p-'+id)?.classList.add('active');
+    document.querySelector(`.dplink[data-p="${id}"]`)?.classList.add('active');
+  }
+
+  function submitListing(e) {
+    e.preventDefault();
+    const emojis = {'Single Room':'🛏️','Bachelor':'🏘️','Studio':'🏢','2-Bedroom':'🏠','3-Bedroom House':'🏡','Cottage':'🌿'};
+    const nl = {
+      id: Date.now(),
+      title: document.getElementById('a_title').value,
+      type: document.getElementById('a_type').value,
+      neighborhood: document.getElementById('a_area').value,
+      rent: parseInt(document.getElementById('a_rent').value),
+      size: parseInt(document.getElementById('a_size').value)||40,
+      beds: parseInt(document.getElementById('a_beds').value)||1,
+      baths: parseInt(document.getElementById('a_baths').value)||1,
+      desc: document.getElementById('a_desc').value || 'A well-maintained property in '+document.getElementById('a_area').value+'.',
+      student: document.getElementById('a_student').checked,
+      status:'available', features:['Water Available','Security'],
+      emoji: emojis[document.getElementById('a_type').value]||'🏠',
+      lat: -24.6536 + (Math.random()-0.5)*0.08,
+      lng: 25.9088 + (Math.random()-0.5)*0.08,
+      landlord: SH.user?.id||'unknown',
+      createdAt: new Date().toISOString(),
+    };
+    SH.listings.push(nl);
+    save();
+    toast('Listing submitted! Pending payment and review.','success');
+    showPage('listings');
+    renderDash();
+  }
+
+  function deleteListing(id) {
+    if (!confirm('Delete this listing?')) return;
+    SH.listings = SH.listings.filter(l=>l.id!==id);
+    save(); renderDash();
+    toast('Listing removed.','info');
+  }
+
+  function toggleStatus(id) {
+    const l = SH.listings.find(x=>x.id===id);
+    if (l) { l.status = l.status==='available'?'rented':'available'; save(); renderDash(); toast('Status updated.'); }
+  }
+
+  function renderDash() {
+    const mine = SH.listings.filter(l => !SH.user || l.landlord===SH.user.id || SH.user.id==='demo_landlord');
+    document.getElementById('k-active').textContent = mine.filter(l=>l.status==='available').length;
+    document.getElementById('k-rented').textContent = mine.filter(l=>l.status==='rented').length;
+    const row = l=>`<tr>
+      <td><strong>${l.title}</strong></td>
+      <td>${l.neighborhood}</td>
+      <td>${l.type}</td>
+      <td>P ${l.rent.toLocaleString()}</td>
+      <td><span class="status-pill ${l.status==='available'?'sp-green':'sp-gray'}">${l.status}</span></td>
+      <td><button class="action-btn ab-edit" onclick="toggleStatus(${l.id})" title="Toggle">🔄</button> <button class="action-btn ab-del" onclick="deleteListing(${l.id})" title="Delete">🗑</button></td>
+    </tr>`;
+    const ovRow = l=>`<tr>
+      <td><strong>${l.title}</strong></td>
+      <td>${l.type}</td>
+      <td>P ${l.rent.toLocaleString()}</td>
+      <td><span class="status-pill ${l.status==='available'?'sp-green':'sp-gray'}">${l.status}</span></td>
+      <td><button class="action-btn ab-del" onclick="deleteListing(${l.id})">🗑</button></td>
+    </tr>`;
+    const empty = '<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--slate);">No listings yet. <a href="#" onclick="showPage(\'add\')" style="color:var(--sky-deep);font-weight:600;">Add your first →</a></td></tr>';
+    document.getElementById('ll-table').innerHTML = mine.length ? mine.map(row).join('') : empty;
+    document.getElementById('ov-table').innerHTML = mine.slice(0,5).length ? mine.slice(0,5).map(ovRow).join('') : empty;
+  }
+
+  window.addEventListener('partialsReady', () => {
+    if (!SH.user || SH.user.role !== 'landlord') { window.location.href = '../index.html'; return; }
+    const nm = SH.user.name;
+    document.getElementById('dashAvatar').textContent = nm[0].toUpperCase();
+    document.getElementById('dashName').textContent    = nm;
+    document.getElementById('d-welcome').textContent  = `Welcome back, ${nm.split(' ')[0]}! 👋`;
+    if (!SH.user.verified) {
+      document.getElementById('unverifiedAlert').innerHTML = `<div class="alert-bar alert-warning" style="margin-bottom:24px;"><span class="alert-ico">⚠️</span><div><strong>Account Pending Verification</strong><p>Upload your ID documents to activate your listings. <a href="#" onclick="showPage('verify')">Complete verification →</a></p></div></div>`;
+    }
+    renderDash();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Properties — 267PropertyFinders</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    .listings-page { margin-top: var(--nav-height); }
+    .listings-page-hero {
+      background: linear-gradient(135deg, #01579B, #0277BD);
+      padding: 48px 0 60px; color: white;
+    }
+    .listings-page-hero h1 { font-family:var(--font-display); font-size:2.2rem; font-weight:900; letter-spacing:-0.03em; margin-bottom:8px; }
+    .listings-page-hero p  { opacity:0.75; font-size:0.95rem; }
+    .listings-content { padding: 40px 0 80px; }
+    .active-filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+    .active-filter-tag {
+      display:flex; align-items:center; gap:6px;
+      background:var(--sky-pale); color:var(--sky-deep);
+      border:1px solid var(--sky-soft); border-radius:50px;
+      padding:4px 12px; font-size:0.78rem; font-weight:600; cursor:pointer;
+    }
+    .active-filter-tag:hover { background:var(--sky-soft); }
+    .listings-top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:24px; }
+    .listings-top h2 { font-size:1.2rem; font-weight:700; }
+    .view-toggle { display:flex; gap:0; background:var(--off-white); border-radius:var(--radius-sm); padding:3px; border:1.5px solid var(--border); }
+    .vt-btn { padding:6px 12px; border:none; border-radius:6px; background:none; cursor:pointer; font-size:1rem; transition:all var(--transition); }
+    .vt-btn.active { background:var(--white); box-shadow:var(--shadow-sm); }
+    .sort-select { padding:8px 12px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-size:0.85rem; outline:none; font-family:var(--font-body); }
+    .mini-map-wrap { border-radius:var(--radius-lg); overflow:hidden; height:320px; border:1.5px solid var(--border); box-shadow:var(--shadow-sm); margin-bottom:28px; }
+    #listmap { width:100%; height:100%; }
+    .no-results { grid-column:1/-1; text-align:center; padding:72px 20px; color:var(--slate); }
+    .no-results .nr-icon { font-size:4rem; margin-bottom:16px; }
+  </style>
+</head>
+<body>
+<div id="navPlaceholder"></div>
+<div class="listings-page">
+  <!-- Page header -->
+  <div class="listings-page-hero">
+    <div class="container">
+      <span class="section-eyebrow" style="background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.9);border-color:rgba(255,255,255,0.3);">🏠 Listings</span>
+      <h1>Browse Available Properties</h1>
+      <p>Verified rentals across all Gaborone neighbourhoods — students, professionals, and families welcome</p>
+    </div>
+  </div>
+
+  <div class="container listings-content">
+    <div class="listings-wrap">
+      <!-- FILTER SIDEBAR -->
+      <aside class="filter-sidebar">
+        <h3>🔎 Filter Properties</h3>
+        <div class="filter-group">
+          <label>Neighbourhood</label>
+          <select id="f_area" onchange="applyFilters()">
+            <option value="">All Areas</option>
+            <option>Gaborone West</option><option>Phase 2</option><option>Broadhurst</option>
+            <option>Block 8</option><option>Extension 15</option><option>Tlokweng</option>
+            <option>Mogoditshane</option><option>Old Naledi</option><option>Phakalane</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Property Type</label>
+          <div>
+            <label class="check-opt"><input type="checkbox" value="Single Room" onchange="applyFilters()"> Single Room</label>
+            <label class="check-opt"><input type="checkbox" value="Bachelor"    onchange="applyFilters()"> Bachelor Flat</label>
+            <label class="check-opt"><input type="checkbox" value="Studio"      onchange="applyFilters()"> Studio</label>
+            <label class="check-opt"><input type="checkbox" value="2-Bedroom"   onchange="applyFilters()"> 2-Bedroom Flat</label>
+            <label class="check-opt"><input type="checkbox" value="3-Bedroom House" onchange="applyFilters()"> 3-Bedroom House</label>
+            <label class="check-opt"><input type="checkbox" value="Cottage"     onchange="applyFilters()"> Cottage</label>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Max Rent (BWP/month)</label>
+          <input type="range" id="f_rent" min="500" max="10000" step="200" value="10000" oninput="updateRentLbl();applyFilters()" style="width:100%;">
+          <div class="range-labels"><span>P 500</span><span style="color:var(--sky-deep);font-weight:700;">P <span id="rentLbl">10,000</span></span></div>
+        </div>
+        <div class="filter-group">
+          <label>Availability</label>
+          <select id="f_status" onchange="applyFilters()">
+            <option value="">All</option>
+            <option value="available">Available Only</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Special</label>
+          <label class="check-opt"><input type="checkbox" id="f_student" onchange="applyFilters()"> 🎓 Student-Friendly Only</label>
+        </div>
+        <button class="btn btn-outline btn-full btn-sm" onclick="clearFilters()" style="margin-top:8px;">Clear All Filters</button>
+      </aside>
+
+      <!-- LISTINGS MAIN -->
+      <div>
+        <!-- Mini Map -->
+        <div class="mini-map-wrap"><div id="listmap"></div></div>
+
+        <!-- Active filter tags -->
+        <div class="active-filters" id="activeFilterTags"></div>
+
+        <div class="listings-top">
+          <div>
+            <h2>All Properties</h2>
+            <p style="font-size:0.85rem;color:var(--slate);" id="resultCount">Loading...</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <select class="sort-select" id="f_sort" onchange="applyFilters()">
+              <option value="">Sort: Newest</option>
+              <option value="asc">Price: Low → High</option>
+              <option value="desc">Price: High → Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="listingsGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="footerPlaceholder"></div>
+<div id="modalsPlaceholder"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+<script src="partials.js"></script>
+<script>
+let listMap;
+
+function updateRentLbl() {
+  document.getElementById('rentLbl').textContent = parseInt(document.getElementById('f_rent').value).toLocaleString();
+}
+
+function applyFilters() {
+  const area    = document.getElementById('f_area').value;
+  const maxRent = parseInt(document.getElementById('f_rent').value);
+  const status  = document.getElementById('f_status').value;
+  const student = document.getElementById('f_student').checked;
+  const sort    = document.getElementById('f_sort').value;
+  const checkedTypes = [...document.querySelectorAll('.filter-sidebar input[type=checkbox]:not(#f_student):checked')].map(i=>i.value);
+
+  let res = [...SH.listings];
+  if (area)              res = res.filter(l => l.neighborhood === area);
+  if (checkedTypes.length) res = res.filter(l => checkedTypes.includes(l.type));
+  if (maxRent)           res = res.filter(l => l.rent <= maxRent);
+  if (status)            res = res.filter(l => l.status === status);
+  if (student)           res = res.filter(l => l.student);
+
+  if (sort === 'asc')  res.sort((a,b) => a.rent - b.rent);
+  if (sort === 'desc') res.sort((a,b) => b.rent - a.rent);
+
+  document.getElementById('resultCount').textContent = `${res.length} propert${res.length===1?'y':'ies'} found`;
+  renderListingsGrid('listingsGrid', res);
+  updateListMap(res);
+  renderActiveTags({ area, checkedTypes, maxRent, status, student });
+}
+
+function renderActiveTags({ area, checkedTypes, maxRent, status, student }) {
+  const tags = [];
+  if (area) tags.push({ label: area, clear:()=>{ document.getElementById('f_area').value=''; applyFilters(); } });
+  checkedTypes.forEach(t => tags.push({ label:t, clear:()=>{
+    document.querySelector(`.filter-sidebar input[value="${t}"]`).checked=false; applyFilters();
+  }}));
+  if (maxRent < 10000) tags.push({ label:`Max P ${maxRent.toLocaleString()}`, clear:()=>{ document.getElementById('f_rent').value=10000; updateRentLbl(); applyFilters(); }});
+  if (status) tags.push({ label:'Available only', clear:()=>{ document.getElementById('f_status').value=''; applyFilters(); }});
+  if (student) tags.push({ label:'🎓 Student', clear:()=>{ document.getElementById('f_student').checked=false; applyFilters(); }});
+  const el = document.getElementById('activeFilterTags');
+  el.innerHTML = tags.map((t,i) => `<span class="active-filter-tag" onclick="clearTag(${i})">${t.label} ✕</span>`).join('');
+  window._filterClears = tags.map(t => t.clear);
+}
+
+window.clearTag = (i) => { window._filterClears[i](); };
+
+function clearFilters() {
+  document.getElementById('f_area').value='';
+  document.getElementById('f_rent').value=10000; updateRentLbl();
+  document.getElementById('f_status').value='';
+  document.getElementById('f_student').checked=false;
+  document.querySelectorAll('.filter-sidebar input[type=checkbox]:not(#f_student)').forEach(c=>c.checked=false);
+  applyFilters();
+}
+
+function updateListMap(items) {
+  if (!listMap) return;
+  listMap.eachLayer(l=>{ if(l instanceof L.Marker) listMap.removeLayer(l); });
+  const ico = L.divIcon({ html:'<div style="background:#4CAF50;border:2px solid white;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:0.78rem;box-shadow:0 2px 6px rgba(0,0,0,0.25)">🏠</div>', iconSize:[26,26], iconAnchor:[13,13], className:'' });
+  items.filter(l=>l.status==='available').forEach(l => {
+    L.marker([l.lat,l.lng],{icon:ico}).addTo(listMap).bindPopup(`<b>${l.title}</b><br>P ${l.rent.toLocaleString()}/mo`);
+  });
+}
+
+window.addEventListener('partialsReady', () => {
+  listMap = L.map('listmap').setView([-24.6536,25.9088],11);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(listMap);
+
+  // Read URL params
+  const p = new URLSearchParams(window.location.search);
+  if (p.get('type')) {
+    const cb = document.querySelector(`.filter-sidebar input[value="${p.get('type')}"]`);
+    if (cb) cb.checked = true;
+  }
+  if (p.get('loc')) document.getElementById('f_area').value = p.get('loc');
+  if (p.get('bgt')) { document.getElementById('f_rent').value = parseInt(p.get('bgt')); updateRentLbl(); }
+  if (p.get('student')) document.getElementById('f_student').checked = true;
+
+  applyFilters();
+});
+</script>
+</body>
+</html>

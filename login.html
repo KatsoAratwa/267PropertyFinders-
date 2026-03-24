@@ -1,0 +1,178 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — 267PropertyFinders</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { background: var(--off-white); }
+    .login-page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .login-left {
+      background: linear-gradient(155deg, #01579B 0%, #0277BD 45%, #2E7D32 100%);
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start;
+      padding: 60px 72px;
+      position: relative; overflow: hidden;
+      color: var(--white);
+    }
+    .login-left::before {
+      content:''; position:absolute; inset:0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .login-left .brand { display:flex; align-items:center; gap:12px; margin-bottom:60px; position:relative; z-index:2; }
+    .login-left .brand .ico { width:48px; height:48px; border-radius:14px; background:rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; font-size:1.5rem; }
+    .login-left .brand .name { font-family:var(--font-display); font-size:1.4rem; font-weight:700; }
+    .login-left h1 { font-family:var(--font-display); font-size:3rem; font-weight:900; letter-spacing:-0.04em; line-height:1.05; margin-bottom:20px; position:relative; z-index:2; }
+    .login-left h1 em { font-style:italic; color:#80D8FF; }
+    .login-left p { font-size:1rem; opacity:0.75; line-height:1.75; max-width:380px; margin-bottom:40px; position:relative; z-index:2; }
+    .login-feature { display:flex; align-items:center; gap:14px; margin-bottom:18px; position:relative; z-index:2; }
+    .lf-ico { width:44px; height:44px; border-radius:12px; background:rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+    .lf-text strong { display:block; font-size:0.92rem; font-weight:700; }
+    .lf-text span { font-size:0.8rem; opacity:0.65; }
+
+    .login-right {
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      padding: 60px 48px;
+      background: var(--white);
+    }
+    .login-box { width: 100%; max-width: 440px; }
+    .login-box h2 { font-family:var(--font-display); font-size:2rem; font-weight:900; margin-bottom:6px; letter-spacing:-0.03em; }
+    .login-box .sub { font-size:0.9rem; color:var(--slate); margin-bottom:28px; }
+
+    /* Role cards */
+    .role-cards { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:28px; }
+    .role-card-btn {
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 16px; text-align:center; cursor:pointer;
+      transition: all var(--transition); background:var(--off-white);
+    }
+    .role-card-btn:hover { border-color:var(--sky); }
+    .role-card-btn.active.tenant-card  { border-color:var(--green); background:var(--green-pale); }
+    .role-card-btn.active.landlord-card{ border-color:var(--sky-deep); background:var(--sky-pale); }
+    .role-card-btn .rci { font-size:2rem; margin-bottom:8px; display:block; }
+    .role-card-btn strong { display:block; font-size:0.9rem; font-weight:700; margin-bottom:3px; }
+    .role-card-btn span { font-size:0.75rem; color:var(--slate); }
+
+    .demo-box { background:var(--sky-pale); border:1.5px solid var(--sky-soft); border-radius:var(--radius-sm); padding:12px 16px; font-size:0.78rem; color:var(--sky-deep); margin-top:16px; }
+    .demo-box strong { display:block; margin-bottom:4px; }
+
+    @media(max-width:900px){ .login-page{ grid-template-columns:1fr; } .login-left{ display:none; } .login-right{ min-height:100vh; } }
+  </style>
+</head>
+<body>
+<div id="navPlaceholder"></div>
+
+<div class="login-page" style="margin-top:var(--nav-height);">
+  <!-- LEFT PANEL -->
+  <div class="login-left">
+    <div class="brand">
+      <div class="ico">🏠</div>
+      <span class="name">267PropertyFinders</span>
+    </div>
+    <h1>Your <em>267PropertyFinders</em><br>awaits you</h1>
+    <p>Gaborone's most trusted rental platform. Verified landlords, affordable homes, real-time maps.</p>
+    <div class="login-feature">
+      <div class="lf-ico">🔒</div>
+      <div class="lf-text"><strong>100% Verified Listings</strong><span>Every landlord is ID-checked before listing</span></div>
+    </div>
+    <div class="login-feature">
+      <div class="lf-ico">🎓</div>
+      <div class="lf-text"><strong>Student-Friendly Options</strong><span>Rooms from P 750/month, bills often included</span></div>
+    </div>
+    <div class="login-feature">
+      <div class="lf-ico">🗺️</div>
+      <div class="lf-text"><strong>Real-Time Property Maps</strong><span>See every listing on an interactive map</span></div>
+    </div>
+    <div class="login-feature">
+      <div class="lf-ico">🤝</div>
+      <div class="lf-text"><strong>Middleman Protection</strong><span>We facilitate every deal for your safety</span></div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="login-right">
+    <div class="login-box">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:28px;">
+        <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--sky-deep),var(--green));display:flex;align-items:center;justify-content:center;font-size:1.1rem;">🏠</div>
+        <span style="font-family:var(--font-display);font-weight:700;font-size:1.05rem;">267PropertyFinders</span>
+      </div>
+      <h2>Welcome back</h2>
+      <p class="sub">Select your account type to continue</p>
+
+      <!-- Role selector -->
+      <div class="role-cards" id="roleCards">
+        <div class="role-card-btn tenant-card active" data-role="tenant" onclick="selectRole('tenant')">
+          <span class="rci">👤</span>
+          <strong>Tenant</strong>
+          <span>I'm looking for a home</span>
+        </div>
+        <div class="role-card-btn landlord-card" data-role="landlord" onclick="selectRole('landlord')">
+          <span class="rci">🏢</span>
+          <strong>Landlord</strong>
+          <span>I have a property to rent</span>
+        </div>
+      </div>
+
+      <form onsubmit="doLogin(event)">
+        <div class="form-group">
+          <label>Email Address <span class="required-star">*</span></label>
+          <input id="l_email" type="email" required placeholder="your@email.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label>Password <span class="required-star">*</span></label>
+          <input id="l_pass" type="password" required placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-bottom:18px;">
+          <a href="#" style="font-size:0.82rem;color:var(--sky-deep);font-weight:600;">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg">Login to My Account →</button>
+      </form>
+
+      <div class="form-divider"><span>or</span></div>
+      <p class="form-note" style="text-align:center;">
+        New to 267PropertyFinders? <a href="register.html" style="color:var(--sky-deep);font-weight:700;">Create a free account →</a>
+      </p>
+
+      <div class="demo-box">
+        <strong>🧪 Demo Accounts:</strong>
+        Tenant: tenant@demo.bw / demo1234<br>
+        Landlord: landlord@demo.bw / demo1234
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="footerPlaceholder"></div>
+<div id="modalsPlaceholder"></div>
+
+<script src="app.js"></script>
+<script src="partials.js"></script>
+<script>
+  let selectedRole = 'tenant';
+  function selectRole(r) {
+    selectedRole = r;
+    document.querySelectorAll('.role-card-btn').forEach(el => el.classList.remove('active'));
+    document.querySelector(`.role-card-btn[data-role="${r}"]`).classList.add('active');
+  }
+  function doLogin(e) {
+    e.preventDefault();
+    const res = login(document.getElementById('l_email').value, document.getElementById('l_pass').value, selectedRole);
+    if (res.ok) {
+      toast('Welcome back, ' + SH.user.name.split(' ')[0] + '! 👋', 'success');
+      setTimeout(() => {
+        window.location.href = SH.user.role === 'landlord' ? 'landlord.html' : 'tenant.html';
+      }, 800);
+    } else {
+      toast(res.msg, 'error');
+    }
+  }
+</script>
+</body>
+</html>
